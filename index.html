@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoHuella-Perú | Plataforma Web Universitaria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER INSTITUCIONAL (30% Verde) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div>
+          <h1>EcoHuella-Perú</h1>
+          <p class="subtitle">Plataforma Universitaria de Sostenibilidad Ambiental</p>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Navegación entre vistas de segmentos">
+        <button class="seg-btn active" data-target="seg1" aria-pressed="true">
+          1. Estudiantes Commuters
+        </button>
+        <button class="seg-btn" data-target="seg2" aria-pressed="false">
+          2. Docentes y Administrativos
+        </button>
+        <button class="seg-btn" data-target="seg3" aria-pressed="false">
+          3. Guía Accesible Simplificada
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================================================
+         PANTALLA 1 (WEB PC): ESTUDIANTES COMMUTERS
+         ========================================================= -->
+    <section id="seg1" class="segment-view active" aria-labelledby="title-seg1">
+      <div class="page-header">
+        <div>
+          <span class="badge-green">Segmento 1 • Movilidad Universitaria</span>
+          <h2 id="title-seg1">Comparador de Transporte y Rutas Seguras al Campus</h2>
+          <p class="muted">Compara el impacto ambiental de tus opciones diarias y consulta ciclovías seguras en tiempo real.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-outline" id="s1-undo-btn">↩️ Deshacer último registro</button>
+        </div>
+      </div>
+
+      <div class="desktop-grid-2col">
+        <!-- Columna Principal Izquierda (65%) -->
+        <div class="main-col">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>1. Compara tu trayecto de hoy (Selección rápida en 1 clic)</h3>
+              <span class="small-note">Campus Monterrico • Distancia ref. 8.5 km</span>
+            </div>
+
+            <div class="transport-grid-pc">
+              <button type="button" class="transport-card selected" data-mode="Bicicleta" data-co2="0.0" data-time="22 min">
+                <div class="t-top">
+                  <span class="t-icon">🚲</span>
+                  <span class="pill-green">Recomendado</span>
+                </div>
+                <strong>Bicicleta</strong>
+                <span class="t-metric">0.0 kg CO₂</span>
+                <span class="t-sub">22 min • Ciclovía segregada</span>
+              </button>
+
+              <button type="button" class="transport-card" data-mode="Bus / Corredor" data-co2="0.6" data-time="35 min">
+                <div class="t-top">
+                  <span class="t-icon">🚌</span>
+                  <span class="pill-neutral">Bajo impacto</span>
+                </div>
+                <strong>Bus / Corredor</strong>
+                <span class="t-metric">0.6 kg CO₂</span>
+                <span class="t-sub">35 min • Paradero directo</span>
+              </button>
+
+              <button type="button" class="transport-card" data-mode="Auto particular" data-co2="2.1" data-time="28 min">
+                <div class="t-top">
+                  <span class="t-icon">🚗</span>
+                  <span class="pill-warn">Alto impacto</span>
+                </div>
+                <strong>Auto particular</strong>
+                <span class="t-metric">2.1 kg CO₂</span>
+                <span class="t-sub">28 min • Tráfico moderado</span>
+              </button>
+            </div>
+
+            <div class="action-strip">
+              <span id="s1-toast-text">Seleccionado: <strong>Bicicleta (0.0 kg CO₂)</strong></span>
+              <button type="button" class="btn-orange" id="s1-register-btn">Registrar viaje de hoy</button>
+            </div>
+
+            <!-- Revelación Progresiva (U2S4) -->
+            <div class="disclosure-wrap">
+              <button type="button" class="link-btn" id="s1-toggle-detail" aria-expanded="false">
+                + Ver desglose técnico de emisiones (kg CO₂/km)
+              </button>
+              <div class="detail-drawer hidden" id="s1-detail-drawer">
+                <p><strong>Factores de emisión utilizados:</strong> Auto particular (0.24 kg CO₂/km), Transporte público bus (0.07 kg CO₂/km), Bicicleta/Caminata (0.00 kg CO₂/km).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa de Ciclovías y Biciestacionamientos -->
+          <div class="card">
+            <h3>2. Rutas Seguras en Bicicleta y Biciestacionamientos en Campus</h3>
+            <p class="small-note">Información verificada para evitar abandono del uso de bicicleta por inseguridad vial:</p>
+            <div class="bike-grid-pc">
+              <div class="bike-route-box">
+                <h4>🛣️ Corredor Ciclista Seguro</h4>
+                <ul class="clean-list">
+                  <li><strong>Tramo 1:</strong> Av. San Borja Sur → Av. Primavera (Ciclovía segregada con iluminación).</li>
+                  <li><strong>Tramo 2:</strong> Av. Primavera → Puerta 2 Campus (Serenazgo y cruce semaforizado).</li>
+                  <li><strong>Condición actual:</strong> Flujo despejado • Clima favorable.</li>
+                </ul>
+              </div>
+              <div class="bike-parking-box">
+                <h4>🅿️ Estacionamientos Disponibles</h4>
+                <div class="parking-item">
+                  <span>Puerta Principal (Techado + Vigilancia)</span>
+                  <strong class="text-green">14 libres</strong>
+                </div>
+                <div class="parking-item">
+                  <span>Pabellón B (Cámaras de seguridad)</span>
+                  <strong class="text-green">6 libres</strong>
+                </div>
+                <div class="parking-item">
+                  <span>Anexo Deportes</span>
+                  <strong class="text-orange">2 libres</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Lateral Derecha (35%) -->
+        <aside class="side-col">
+          <!-- Meta Personalizable (Autonomía / Deja al usuario mandar) -->
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Mi Meta Semanal</h3>
+              <button type="button" class="link-btn" id="s1-edit-goal">Cambiar meta</button>
+            </div>
+            <div class="big-kpi-green" id="s1-goal-text">-6.5 / -10.0 kg CO₂</div>
+            <div class="progress-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" id="s1-progress-bar" style="width: 65%;"></div>
+            </div>
+            <p class="small-note mt-sm">Tú decides qué hábitos modificar y tu ritmo de avance.</p>
+          </div>
+
+          <!-- IA Contextual con Control del Usuario (Acento Naranja 10%) -->
+          <article class="ai-box" id="s1-ai-card" aria-label="Asistente Predictivo de Movilidad IA">
+            <div class="ai-header">
+              <span class="ai-tag">✨ IA Movilidad Contextual</span>
+              <span class="ai-status">Tiempo real</span>
+            </div>
+            <p class="ai-text">
+              Hoy tienes clase a las 09:00 AM. Si vas en <strong>Bicicleta por Av. Primavera</strong>, ahorras <strong>2.1 kg CO₂</strong> frente al auto y tienes 14 estacionamientos libres en Puerta Principal.
+            </p>
+            <div class="ai-actions">
+              <button type="button" class="btn-orange" id="s1-accept-ai">Elegir esta ruta</button>
+              <button type="button" class="btn-outline" id="s1-dismiss-ai">Ignorar</button>
+            </div>
+            <p class="feedback-msg" id="s1-ai-feedback" role="status" aria-live="polite"></p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2 (WEB PC): DOCENTES Y ADMINISTRATIVOS
+         ========================================================= -->
+    <section id="seg2" class="segment-view" aria-labelledby="title-seg2">
+      <div class="page-header">
+        <div>
+          <span class="badge-green">Segmento 2 • Planificación Económica y Rutina</span>
+          <h2 id="title-seg2">Simulador de Impacto vs. Presupuesto y Verificador Institucional</h2>
+          <p class="muted">Evalúa cuánto reduces tu huella y cuánto ahorras en soles antes de modificar tus hábitos.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-outline" id="s2-reset-btn">Restablecer simulador</button>
+        </div>
+      </div>
+
+      <div class="desktop-grid-sidebar">
+        <!-- Sidebar Izquierdo: Filtros de Contexto Real -->
+        <aside class="card">
+          <h3>1. Tu Contexto y Restricciones</h3>
+          <p class="small-note">Filtra recomendaciones compatibles con tu economía y horarios:</p>
+
+          <label class="field-label" for="s2-budget">Presupuesto mensual disponible</label>
+          <select id="s2-budget" class="input-control">
+            <option value="cero">S/ 0 (Solo acciones sin gasto)</option>
+            <option value="bajo" selected>Hasta S/ 50 al mes</option>
+            <option value="medio">Hasta S/ 150 al mes</option>
+          </select>
+
+          <label class="field-label" for="s2-schedule">Horario habitual</label>
+          <select id="s2-schedule" class="input-control">
+            <option value="manana" selected>Turno Mañana (07:00 - 13:00)</option>
+            <option value="tarde">Turno Tarde/Noche (14:00 - 22:00)</option>
+          </select>
+
+          <label class="field-label" for="s2-district">Zona de residencia</label>
+          <select id="s2-district" class="input-control">
+            <option value="cerca" selected>Distrito cercano al campus</option>
+            <option value="lejos">Distrito lejano (+15 km)</option>
+          </select>
+
+          <button type="button" class="btn-green full-width" id="s2-apply-filters">Aplicar filtros a recomendaciones</button>
+
+          <!-- IA Contextual Transparente -->
+          <div class="ai-box mt-md">
+            <div class="ai-header">
+              <span class="ai-tag">✨ IA Contextual</span>
+              <button type="button" class="link-btn-orange" id="s2-why-ai">¿Por qué veo esto?</button>
+            </div>
+            <p id="s2-ai-rec" class="ai-text">
+              Priorizamos acciones de <strong>inversión S/ 0</strong> compatibles con salidas en turno mañana y distrito cercano.
+            </p>
+            <p id="s2-ai-explain" class="small-note hidden">
+              Transparencia IA: Se excluyeron paneles solares o bicicletas eléctricas por superar tu filtro de presupuesto bajo.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Área Principal Derecha: Simulador y Verificador -->
+        <div class="main-col">
+          <div class="card">
+            <h3>2. Simulador de Ahorro Económico y Reducción de CO₂</h3>
+            <div class="sliders-grid-pc">
+              <div class="slider-group">
+                <div class="slider-top">
+                  <label for="sl-termo">Traer termo y recipiente propio al campus (días/sem)</label>
+                  <strong id="val-termo">4 días</strong>
+                </div>
+                <input type="range" id="sl-termo" min="0" max="6" value="4" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-top">
+                  <label for="sl-energy">Apagar regletas y equipos en oficina al salir (días/sem)</label>
+                  <strong id="val-energy">5 días</strong>
+                </div>
+                <input type="range" id="sl-energy" min="0" max="6" value="5" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-top">
+                  <label for="sl-carpool">Compartir auto o usar bus universitario (días/sem)</label>
+                  <strong id="val-carpool">2 días</strong>
+                </div>
+                <input type="range" id="sl-carpool" min="0" max="6" value="2" />
+              </div>
+            </div>
+
+            <div class="kpi-row-pc">
+              <div class="kpi-card">
+                <span>Ahorro económico proyectado</span>
+                <strong class="kpi-green" id="s2-money">S/ 92.00 / mes</strong>
+                <span class="small-note">Compatible con tu presupuesto habitual</span>
+              </div>
+              <div class="kpi-card">
+                <span>Reducción de huella de carbono</span>
+                <strong class="kpi-orange" id="s2-co2">-18.5 kg CO₂ / mes</strong>
+                <span class="small-note">Equivale a -14% de tus emisiones actuales</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verificador de consejos compartidos por WhatsApp/Redes -->
+          <div class="card">
+            <h3>3. Verificador de Recomendaciones Ambientales (Mensajería / Redes)</h3>
+            <p class="small-note">Pega un consejo ambiental que recibiste por WhatsApp o redes para comprobar si es confiable y aplicable en Lima:</p>
+            <div class="verifier-row">
+              <input type="text" id="s2-claim-input" class="input-control" value="Desconectar el cargador del celular reduce 40% el recibo de luz" aria-label="Consejo ambiental a verificar" />
+              <button type="button" class="btn-orange" id="s2-verify-btn">Verificar fuente</button>
+            </div>
+            <div class="verify-result" id="s2-verify-result" role="status">
+              <span class="verified-badge">⚠️ Parcialmente cierto • Verificado por Dirección de Sostenibilidad</span>
+              <p>El consumo en espera ("vampiro") representa entre 5% y 10% del recibo eléctrico, no 40%. Usar regletas con interruptor sí genera ahorro real sin inversión.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3 (WEB PC): GUÍA ACCESIBLE SIN TECNICISMOS
+         ========================================================= -->
+    <section id="seg3" class="segment-view" aria-labelledby="title-seg3">
+      <div class="page-header">
+        <div>
+          <span class="badge-green">Segmento 3 • Lectura Clara y Sin Tecnicismos</span>
+          <h2 id="title-seg3">Cálculo Guiado Paso a Paso</h2>
+          <p class="muted">Responde a tu propio ritmo, sin fórmulas ni conversiones complicadas.</p>
+        </div>
+      </div>
+
+      <div class="accessible-pc-wrap">
+        <!-- Banner de Privacidad Transparente -->
+        <div class="privacy-banner">
+          <div>
+            <strong>🔒 Tus datos son privados y están bajo tu control</strong>
+            <p>Nadie fuera de ti puede ver tus respuestas. No compartimos información con terceros.</p>
+          </div>
+          <div class="privacy-actions">
+            <button type="button" class="btn-outline" id="s3-privacy-detail">¿Cómo se usan mis datos?</button>
+            <button type="button" class="btn-outline" id="s3-clear-data">Borrar mis datos</button>
+          </div>
+        </div>
+        <div id="s3-privacy-modal" class="privacy-info hidden">
+          Tus respuestas solo sirven para mostrarte consejos sencillos en esta pantalla. Puedes eliminar todo tu historial con un solo clic.
+        </div>
+
+        <!-- Barra de progreso y feedback explícito de guardado -->
+        <div class="step-header">
+          <span class="step-badge" id="s3-step-label">Paso 1 de 3 • Sin límite de tiempo</span>
+          <span class="saved-badge" id="s3-saved-badge" role="status" aria-live="polite">✓ Tus respuestas se guardan automáticamente</span>
+        </div>
+
+        <div class="card accessible-card">
+          <h3 id="s3-question-title" class="large-question">¿Cómo vienes normalmente a la universidad?</h3>
+          <p class="accessible-help">No necesitas calcular kilogramos ni unidades técnicas. Solo haz clic en una opción:</p>
+
+          <!-- 3 Opciones Horizontales Amplias en PC -->
+          <div class="big-options-pc" role="radiogroup" aria-label="Opciones cotidianas">
+            <button type="button" class="big-option-btn selected">
+              <span class="big-emoji">🚌</span>
+              <span>En bus o transporte público</span>
+            </button>
+
+            <button type="button" class="big-option-btn">
+              <span class="big-emoji">🚶</span>
+              <span>Caminando o en bicicleta</span>
+            </button>
+
+            <button type="button" class="big-option-btn">
+              <span class="big-emoji">🚕</span>
+              <span>En auto particular o taxi</span>
+            </button>
+          </div>
+
+          <!-- Equivalencia visual en lenguaje cotidiano -->
+          <div class="metaphor-card" aria-live="polite">
+            <span class="metaphor-icon">🌳</span>
+            <div>
+              <strong>¿Qué significa tu elección en palabras sencillas?</strong>
+              <p id="s3-metaphor-text">
+                Elegir <strong>En bus o transporte público</strong> ayuda tanto como cuidar <strong>3 árboles</strong> al mes o mantener encendidos <strong>20 focos ahorradores</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interfaz Emergente: Asistente por Voz IA con Confirmación -->
+          <div class="ai-box mt-md">
+            <div class="ai-header">
+              <span class="ai-tag">🎙️ Asistente de Voz Guiado (IA)</span>
+              <span class="small-note">Opcional • Siempre pide tu confirmación</span>
+            </div>
+            <p class="accessible-text">Si prefieres no usar el teclado ni el mouse, puedes responder hablando con el asistente:</p>
+            <button type="button" class="btn-orange large-btn" id="s3-voice-btn">
+              🎤 Responder hablando con el asistente
+            </button>
+
+            <div class="voice-confirm hidden" id="s3-voice-confirm">
+              <p>
+                <strong>El asistente entendió:</strong> "Vengo en bus 4 días a la semana". ¿Es correcto?
+              </p>
+              <div class="ai-actions">
+                <button type="button" class="btn-green" id="s3-voice-yes">Sí, guardar respuesta</button>
+                <button type="button" class="btn-outline" id="s3-voice-no">Corregir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="accessible-footer">
+            <button type="button" class="btn-outline large-btn" id="s3-prev-btn">⬅️ Paso anterior</button>
+            <button type="button" class="btn-green large-btn" id="s3-save-next-btn">Guardar y continuar ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>EcoHuella-Perú • Diseño Web UX/UI (1ASI0784) • Paleta 60% Blanco / 30% Verde / 10% Naranja</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
